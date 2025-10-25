@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta para Vivi 💌</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+    body {
+      background: radial-gradient(circle at top, #ffe8e8, #ffd6d6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Georgia', serif;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+    }
+
+    .envelope {
+      position: relative;
+      width: 320px;
+      height: 220px;
+      background: #f7b6b6;
+      border-radius: 6px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      transition: all 0.6s ease-in-out;
+      cursor: pointer;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 160px solid transparent;
+      border-right: 160px solid transparent;
+      border-bottom: 110px solid #f59a9a;
+      transform-origin: top;
+      transition: transform 0.8s ease-in-out;
+      z-index: 2;
+    }
+
+    .letter {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 280px;
+      height: 180px;
+      background: #fffdf5;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      transform: translateY(100%);
+      opacity: 0;
+      transition: all 1s ease-in-out;
+      overflow-y: auto;
+      z-index: 1;
+    }
+
+    .name {
+      position: absolute;
+      top: 95px;
+      width: 100%;
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 26px;
+      color: #6b0404;
+      z-index: 3;
+    }
+
+    .btn {
+      margin-top: 20px;
+      background: #fff;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #ffe1e1;
+    }
+
+    .poem {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #4b2e2e;
+      font-family: 'Georgia', serif;
+      text-align: center;
+    }
+
+    .poem h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: #a30000;
+      margin-bottom: 10px;
+    }
+
+    /* Animación */
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope.open .letter {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @keyframes hearts {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-250px) scale(1.5); opacity: 0; }
+    }
+
+    .heart {
+      position: absolute;
+      bottom: 0;
+      color: #ff6b81;
+      font-size: 22px;
+      animation: hearts 4s linear forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+      <div class="name">Vivi 💖</div>
+      <div class="letter">
+        <div class="poem">
+          <h2>Carta a Vivi</h2>
+          <p>
+            No temas más las sombras del ayer,<br>
+            ni las manos que no supieron sostenerte.<br><br>
+
+            Llegué no para borrar tu historia,<br>
+            sino para cuidarla,<br>
+            para poner luz donde otros dejaron invierno.<br><br>
+
+            Te prometo presencia,<br>
+            no promesas vacías.<br><br>
+
+            Si tiemblas, te abrazo.<br>
+            Si callas, te escucho.<br>
+            Si sueñas, te impulso.<br><br>
+
+            Porque amar —lo aprendí en tus ojos—<br>
+            no es salvar, es acompañar.<br><br>
+
+            Y en cada paso tuyo, Vivi,<br>
+            quiero ser hogar,<br>
+            no tormenta.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn" id="btnAbrir">Abrir carta</button>
+  </div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const button = document.getElementById('btnAbrir');
+
+    button.addEventListener('click', () => {
+      envelope.classList.toggle('open');
+      if (envelope.classList.contains('open')) {
+        createHearts();
+      }
+    });
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('open');
+      if (envelope.classList.contains('open')) {
+        createHearts();
+      }
+    });
+
+    function createHearts() {
+      for (let i = 0; i < 10; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '💖';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDelay = Math.random() * 2 + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }
+    }
+  </script>
+</body>
+</html>
